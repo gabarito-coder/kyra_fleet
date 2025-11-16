@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kyra Fleet - Dashboard</title>
+    <style>
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --info: #3498db;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+        }
+        
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .logo h1 {
+            color: var(--primary);
+            font-size: 24px;
+        }
+        
+        .nav-section {
+            margin-bottom: 25px;
+        }
+        
+        .nav-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .nav-links {
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-bottom: 8px;
+        }
+        
+        .nav-links a {
+            display: block;
+            padding: 10px 15px;
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #e3f2fd;
+            color: var(--info);
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: white;
+            font-size: 28px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        /* Dashboard Content */
+        .dashboard-content {
+            display: none;
+        }
+        
+        .dashboard-content.active {
+            display: block;
+        }
+        
+        /* Cards */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-title {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        .card-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .card-info {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        /* Charts */
+        .charts-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .chart-card, .activities-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .chart-title, .activities-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        /* Form Containers */
+        .form-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .form-header h1 {
+            color: var(--dark);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .form-header p {
+            color: var(--gray);
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--info);
+            outline: none;
+            box-shadow: 0 0 8px rgba(52, 152, 219, 0.3);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-column {
+            flex: 1;
+        }
+        
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-submit {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-submit:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+        
+        .btn-reset {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-reset:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+        
+        .btn-filter {
+            background-color: var(--info);
+            color: white;
+        }
+        
+        .btn-filter:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--danger);
+        }
+        
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+        
+        th {
+            background-color: #34495e;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:nth-child(even):hover {
+            background-color: #e9ecef;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+            
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <h1>KYRA FLEET</h1>
+        </div>
+        
+        <div class="nav-section">
+            <div class="nav-title">Navegação</div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" data-target="dashboard">Dashboard</a></li>
+                <li><a href="#" class="nav-link" data-target="viaturas">Viaturas</a></li>
+                <li><a href="#" class="nav-link" data-target="manutencoes">Manutenções</a></li>
+                <li><a href="#" class="nav-link" data-target="motoristas">Motoristas</a></li>
+                <li><a href="#" class="nav-link" data-target="operacoes">Operações</a></li>
+                <li><a href="#" class="nav-link" data-target="historico">Histórico</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <h1 id="page-title">Dashboard</h1>
+            <div class="user-info">
+                <img src="https://ui-avatars.com/api/?name=Admin+User&background=3498db&color=fff" alt="User">
+                <span>Administrador</span>
+            </div>
+        </div>
+        
+        <!-- Dashboard Content -->
+        <div id="dashboard" class="dashboard-content active">
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-title">Total de Viaturas</div>
+                    <div class="card-value">2 ativos</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">Em Manutenção</div>
+                    <div class="card-value">0</div>
+                    <div class="card-info">Viaturas paradas</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">Manutenções (Mês)</div>
+                    <div class="card-value">0</div>
+                    <div class="card-info">R$ 0.00</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">Custo Total (Mês)</div>
+                    <div class="card-value">R$ 0.00</div>
+                    <div class="card-info">Manutenção + Combustível</div>
+                </div>
+            </div>
+            
+            <div class="charts-container">
+                <div class="chart-card">
+                    <div class="chart-title">Custos dos Últimos 6 Meses</div>
+                    <div style="height: 300px; background-color: #f8f9fa; border-radius: 8px; display: flex; align-items: flex-end; padding: 20px;">
+                        <div style="display: flex; justify-content: space-between; width: 100%; align-items: flex-end;">
+                            <div style="display: flex; flex-direction: column; align-items: center;">
+                                <div style="height: 120px; width: 30px; background-color: #3498db; border-radius: 4px;"></div>
+                                <div style="margin-top: 10px;">Jun</div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; align-items: center;">
+                                <div style="height: 90px; width: 30px; background-color: #3498db; border-radius: 4px;"></div>
+                                <div style="margin-top: 10px;">Jul</div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; align-items: center;">
+                                <div style="height: 60px; width: 30px; background-color: #3498db; border-radius: 4px;"></div>
+                                <div style="margin-top: 10px;">Ago</div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; align-items: center;">
+                                <div style="height: 150px; width: 30px; background-color: #3498db; border-radius: 4px;"></div>
+                                <div style="margin-top: 10px;">Set</div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; align-items: center;">
+                                <div style="height: 30px; width: 30px; background-color: #3498db; border-radius: 4px;"></div>
+                                <div style="margin-top: 10px;">Out</div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; align-items: center;">
+                                <div style="height: 180px; width: 30px; background-color: #3498db; border-radius: 4px;"></div>
+                                <div style="margin-top: 10px;">Nov</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: center; margin-top: 15px;">
+                        <div style="display: flex; align-items: center; margin-right: 20px;">
+                            <div style="width: 15px; height: 15px; background-color: #3498db; border-radius: 3px; margin-right: 5px;"></div>
+                            <span>Manutenção</span>
+                        </div>
+                        <div style="display: flex; align-items: center;">
+                            <div style="width: 15px; height: 15px; background-color: #2ecc71; border-radius: 3px; margin-right: 5px;"></div>
+                            <span>Combustível</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="activities-card">
+                    <div class="activities-title">Atividades Recentes</div>
+                    <div style="margin-bottom: 20px;">
+                        <div style="font-weight: 600; margin-bottom: 10px;">Status dos Veículos</div>
+                        <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                            <input type="checkbox" checked disabled style="margin-right: 10px;">
+                            <span>Ativo - 2 veículos</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; margin-bottom: 10px;">Atividades</div>
+                        <div style="color: var(--gray); font-style: italic;">Nenhuma atividade registrada</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cadastro de Viatura -->
+        <div id="viaturas" class="dashboard-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <h1>Cadastro de Viatura</h1>
+                    <p>Preencha todos os campos obrigatórios para registrar a viatura</p>
+                </div>
+                
+                <form id="vehicleForm">
+                    <div class="form-row">
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="marca" class="required">Marca</label>
+                                <select id="marca" name="marca" required>
+                                    <option value="">Selecione a marca</option>
+                                    <option value="Toyota">Toyota</option>
+                                    <option value="Volkswagen">Volkswagen</option>
+                                    <option value="BMW">BMW</option>
+                                    <option value="Mercedes-Benz">Mercedes-Benz</option>
+                                    <option value="Audi">Audi</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="modelo" class="required">Modelo</label>
+                                <input type="text" id="modelo" name="modelo" placeholder="Ex: Corsa, Golf, Model 3" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="ano" class="required">Ano</label>
+                                <select id="ano" name="ano" required>
+                                    <option value="">Selecione o ano</option>
+                                    <option value="2026">2026</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="cor" class="required">Cor</label>
+                                <select id="cor" name="cor" required>
+                                    <option value="">Selecione a cor</option>
+                                    <option value="Branco">Branco</option>
+                                    <option value="Preto">Preto</option>
+                                    <option value="Cinzento">Cinzento</option>
+                                    <option value="Azul">Azul</option>
+                                    <option value="Vermelho">Vermelho</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="matricula" class="required">Matrícula</label>
+                                <input type="text" id="matricula" name="matricula" placeholder="XX-XX-XX" pattern="[A-Za-z0-9]{2}-[A-Za-z0-9]{2}-[A-Za-z0-9]{2}" title="Formato: XX-XX-XX (ex: AB-12-CD)" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="quilometragem" class="required">Quilometragem</label>
+                                <input type="number" id="quilometragem" name="quilometragem" min="0" placeholder="Ex: 15000" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="combustivel" class="required">Tipo de Combustível</label>
+                                <select id="combustivel" name="combustivel" required>
+                                    <option value="">Selecione o tipo de combustível</option>
+                                    <option value="Gasolina">Gasolina</option>
+                                    <option value="Gasóleo">Gasóleo</option>
+                                    <option value="Elétrico">Elétrico</option>
+                                    <option value="Híbrido">Híbrido</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="cambio" class="required">Tipo de Câmbio</label>
+                                <select id="cambio" name="cambio" required>
+                                    <option value="">Selecione o tipo de câmbio</option>
+                                    <option value="Manual">Manual</option>
+                                    <option value="Automático">Automático</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="observacoes">Observações</label>
+                        <textarea id="observacoes" name="observacoes" rows="5" placeholder="Informações adicionais sobre a viatura..."></textarea>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button type="reset" class="btn-reset">Limpar Formulário</button>
+                        <button type="submit" class="btn-submit">Cadastrar Viatura</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Cadastro de Motorista -->
+        <div id="motoristas" class="dashboard-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <h1>Cadastro de Motorista TVDE</h1>
+                    <p>Preencha os dados pessoais e de contacto do motorista</p>
+                </div>
+                
+                <form id="driverForm">
+                    <div class="form-row">
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="nome" class="required">Nome Completo</label>
+                                <input type="text" id="nome" name="nome" placeholder="Ex: João Silva Santos" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="nascimento">Data de Nascimento</label>
+                                <input type="date" id="nascimento" name="nascimento">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="nif" class="required">NIF</label>
+                                <input type="text" id="nif" name="nif" placeholder="Ex: 123456789" pattern="[0-9]{9}" title="NIF deve conter 9 dígitos" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="certificado" class="required">Número de Certificado de Motorista TVDE</label>
+                                <input type="text" id="certificado" name="certificado" placeholder="Ex: TVDE123456" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="telemovel" class="required">Telemóvel</label>
+                                <input type="tel" id="telemovel" name="telemovel" placeholder="Ex: 912345678" pattern="[0-9]{9}" title="Número deve conter 9 dígitos" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="whatsapp">WhatsApp</label>
+                                <input type="tel" id="whatsapp" name="whatsapp" placeholder="Ex: 912345678">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="required">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Ex: exemplo@email.com" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="documento" class="required">Documento de Identificação</label>
+                                <select id="documento" name="documento" required>
+                                    <option value="">Selecione o documento</option>
+                                    <option value="autorizacao-residencia">Autorização de Residência</option>
+                                    <option value="cplp">CPLP</option>
+                                    <option value="cartao-cidadao">Cartão Cidadão</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="numero-documento" class="required">Número do Documento de Identificação</label>
+                                <input type="text" id="numero-documento" name="numero-documento" placeholder="Número do documento" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="morada" class="required">Morada</label>
+                        <input type="text" id="morada" name="morada" placeholder="Ex: Rua das Flores, 123" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="codigo-postal" class="required">Código Postal</label>
+                                <input type="text" id="codigo-postal" name="codigo-postal" placeholder="Ex: 1234-567" pattern="[0-9]{4}-[0-9]{3}" title="Formato: 1234-567" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="localidade" class="required">Localidade</label>
+                                <input type="text" id="localidade" name="localidade" placeholder="Ex: Lisboa" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="nacionalidade" class="required">Nacionalidade</label>
+                                <input type="text" id="nacionalidade" name="nacionalidade" placeholder="Ex: Portuguesa" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="iban">IBAN</label>
+                                <input type="text" id="iban" name="iban" placeholder="Ex: PT50 0000 0000 0000 0000 0000 0">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button type="reset" class="btn-reset">Limpar Formulário</button>
+                        <button type="submit" class="btn-submit">Cadastrar Motorista</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Registro de Operação -->
+        <div id="operacoes" class="dashboard-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <h1>Registro de Operação</h1>
+                    <p>Associar motoristas às viaturas (recepção ou entrega)</p>
+                </div>
+                
+                <form id="commandForm">
+                    <div class="form-group">
+                        <label for="motorista-search" class="required">Motorista</label>
+                        <input type="text" id="motorista-search" placeholder="Pesquisar por nome, NIF ou telefone...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="viatura-search" class="required">Viatura</label>
+                        <input type="text" id="viatura-search" placeholder="Pesquisar por marca, modelo ou matrícula...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Tipo de Operação</label>
+                        <div style="display: flex; gap: 20px;">
+                            <div>
+                                <input type="radio" id="recepcao" name="operacao" value="recepcao" required>
+                                <label for="recepcao">O Motorista recebeu a Viatura</label>
+                            </div>
+                            <div>
+                                <input type="radio" id="entrega" name="operacao" value="entrega">
+                                <label for="entrega">O Motorista entregou a Viatura</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="data" class="required">Data e Hora</label>
+                        <input type="datetime-local" id="data" name="data" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="observacoes">Observações</label>
+                        <textarea id="observacoes" name="observacoes" rows="4" placeholder="Informações adicionais sobre o comando..."></textarea>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button type="reset" class="btn-reset">Limpar Formulário</button>
+                        <button type="submit" class="btn-submit">Registrar Operação</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Histórico -->
+        <div id="historico" class="dashboard-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <h1>Relatório de Comandos</h1>
+                    <p>Filtre e visualize os comandos com datas de recepção e devolução</p>
+                </div>
+                
+                <div style="background-color: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 30px;">
+                    <div style="font-size: 18px; font-weight: 600; color: var(--dark); margin-bottom: 15px;">Filtros de Pesquisa</div>
+                    
+                    <div class="form-row">
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="motorista-filter">Motorista</label>
+                                <input type="text" id="motorista-filter" placeholder="Nome, NIF ou Telefone...">
+                            </div>
+                        </div>
+                        
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="viatura-filter">Viatura</label>
+                                <input type="text" id="viatura-filter" placeholder="Matrícula, Marca ou Modelo...">
+                            </div>
+                        </div>
+                        
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="status-filter">Status</label>
+                                <select id="status-filter">
+                                    <option value="todos">Todos os Status</option>
+                                    <option value="ativo">Ativo</option>
+                                    <option value="concluido">Concluído</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="data-inicio">Data de Início</label>
+                                <input type="date" id="data-inicio">
+                            </div>
+                        </div>
+                        
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="data-fim">Data de Fim</label>
+                                <input type="date" id="data-fim">
+                            </div>
+                        </div>
+                        
+                        <div class="form-column">
+                            <!-- Espaço vazio para alinhamento -->
+                        </div>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button type="button" class="btn-reset">Limpar Filtros</button>
+                        <button type="button" class="btn-filter">Aplicar Filtros</button>
+                        <button type="button" class="btn-submit">Exportar para Excel</button>
+                    </div>
+                </div>
+                
+                <div>
+                    <div style="font-size: 18px; font-weight: 600; color: var(--dark); margin-bottom: 15px;">Resultados da Pesquisa</div>
+                    
+                    <div style="background-color: #e8f4fc; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid var(--info);">
+                        Mostrando todos os comandos registrados. Use os filtros acima para refinar a pesquisa.
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Motorista</th>
+                                    <th>NIF</th>
+                                    <th>Telefone</th>
+                                    <th>Marca</th>
+                                    <th>Modelo</th>
+                                    <th>Matrícula</th>
+                                    <th>Data Recepção</th>
+                                    <th>Data Devolução</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>João Silva Santos</td>
+                                    <td>123456789</td>
+                                    <td>912345678</td>
+                                    <td>Toyota</td>
+                                    <td>Corolla</td>
+                                    <td>AB-12-CD</td>
+                                    <td>15/01/2024 10:30</td>
+                                    <td>20/01/2024 16:45</td>
+                                    <td><span style="background-color: #e8f4fc; color: #3498db; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600;">Concluído</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Maria Oliveira Costa</td>
+                                    <td>987654321</td>
+                                    <td>923456789</td>
+                                    <td>Volkswagen</td>
+                                    <td>Golf</td>
+                                    <td>EF-34-GH</td>
+                                    <td>16/01/2024 14:20</td>
+                                    <td>-</td>
+                                    <td><span style="background-color: #e8f5e8; color: #27ae60; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600;">Ativo</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Manutenções -->
+        <div id="manutencoes" class="dashboard-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <h1>Registro de Manutenção</h1>
+                    <p>Registre as manutenções realizadas nas viaturas</p>
+                </div>
+                
+                <form id="maintenanceForm">
+                    <div class="form-group">
+                        <label for="viatura" class="required">Viatura</label>
+                        <select id="viatura" name="viatura" required>
+                            <option value="">Selecione a viatura</option>
+                            <option value="1">Toyota Corolla - AB-12-CD</option>
+                            <option value="2">Volkswagen Golf - EF-34-GH</option>
+                            <option value="3">BMW Série 3 - IJ-56-KL</option>
+                            <option value="4">Mercedes-Benz Classe A - MN-78-OP</option>
+                            <option value="5">Audi A3 - QR-90-ST</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="data-manutencao" class="required">Data da Manutenção</label>
+                                <input type="date" id="data-manutencao" name="data-manutencao" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="km" class="required">Quilometragem (Km)</label>
+                                <input type="number" id="km" name="km" min="0" placeholder="Ex: 15000" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="descricao" class="required">Descrição</label>
+                        <textarea id="descricao" name="descricao" rows="5" placeholder="Descreva as manutenções realizadas..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="proxima-revisao">Próxima Revisão</label>
+                        <textarea id="proxima-revisao" name="proxima-revisao" rows="3" placeholder="Descreva o que será feito na próxima revisão..."></textarea>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button type="reset" class="btn-reset">Limpar Formulário</button>
+                        <button type="submit" class="btn-submit">Registrar Manutenção</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navegação entre páginas
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remover classe active de todos os links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                
+                // Adicionar classe active ao link clicado
+                this.classList.add('active');
+                
+                // Ocultar todos os conteúdos
+                document.querySelectorAll('.dashboard-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Mostrar o conteúdo correspondente
+                const target = this.getAttribute('data-target');
+                document.getElementById(target).classList.add('active');
+                
+                // Atualizar título da página
+                document.getElementById('page-title').textContent = this.textContent;
+            });
+        });
+        
+        // Validação do formulário de viatura
+        document.getElementById('vehicleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Viatura cadastrada com sucesso!');
+        });
+        
+        // Validação do formulário de motorista
+        document.getElementById('driverForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Motorista cadastrado com sucesso!');
+        });
+        
+        // Validação do formulário de operação
+        document.getElementById('commandForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Operação registrada com sucesso!');
+        });
+        
+        // Validação do formulário de manutenção
+        document.getElementById('maintenanceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Manutenção registrada com sucesso!');
+        });
+        
+        // Definir data atual como padrão no formulário de operação
+        document.getElementById('data').value = new Date().toISOString().slice(0, 16);
+        
+        // Definir data atual como padrão no formulário de manutenção
+        document.getElementById('data-manutencao').value = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>
